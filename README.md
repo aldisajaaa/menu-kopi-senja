@@ -80,6 +80,23 @@ Semua user yang login saat ini punya hak admin yang sama; belum ada peran terpis
   tinggi; suhu ≥ 30°C mengutamakan menu dingin, ≤ 24°C mengutamakan menu panas. Tiga teratas
   diusahakan beda kategori.
 
+## Tes otomatis
+
+```bash
+npm test
+```
+
+Memakai test runner bawaan Node (`node:test`), tanpa dependensi. Setiap tes memakai database
+sementara dan port acak, jadi tidak menyentuh `data/kopisenja.db`. Cakupan:
+
+- `tests/recommend.test.js` — pemetaan kode cuaca, aturan skor, variasi kategori, integritas data dummy.
+- `tests/api.test.js` — login/logout/sesi, penyimpanan hash, CRUD menu, validasi input,
+  endpoint admin wajib login, dan file server tidak bisa diakses lewat HTTP.
+- `tests/ratelimit.test.js` — pembatas percobaan login.
+
+Belum tercakup: antarmuka di browser (tombol, dialog, halaman admin) dan panggilan ke Open-Meteo asli.
+Workflow GitHub Actions (`.github/workflows/test.yml`) menjalankan `npm test` di Node 22.
+
 ## Struktur
 
 | Path | Fungsi |
@@ -87,6 +104,7 @@ Semua user yang login saat ini punya hak admin yang sama; belum ada peran terpis
 | `server.js` | Server HTTP: file statis + API login |
 | `db.js` | Koneksi SQLite, skema (users, sessions, menu), pengisian awal menu, hash password |
 | `scripts/seed-user.js` | Membuat/memperbarui user |
+| `tests/` | Tes otomatis (`npm test`) |
 | `public/` | Frontend: `index.html`, `style.css`, `app.js`, `auth.js`, `admin.html`, `admin.js`, `menu.js`, `recommend.js` |
 
 ## Status

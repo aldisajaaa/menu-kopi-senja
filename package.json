@@ -3,9 +3,12 @@
   "version": "1.0.0",
   "private": true,
   "description": "Menu Kedai Kopi Senja dengan rekomendasi cuaca dan login",
-  "engines": { "node": ">=22.5" },
+  "engines": {
+    "node": ">=22.5"
+  },
   "scripts": {
     "start": "node --no-warnings server.js",
-    "seed": "node --no-warnings scripts/seed-user.js"
+    "seed": "node --no-warnings scripts/seed-user.js",
+    "test": "node --no-warnings --test --test-reporter=spec \"tests/*.test.js\""
   }
 }
