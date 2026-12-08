@@ -22,7 +22,34 @@ db.exec(`
     user_id    INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
     expires_at INTEGER NOT NULL
   );
+  CREATE TABLE IF NOT EXISTS menu (
+    id        INTEGER PRIMARY KEY AUTOINCREMENT,
+    nama      TEXT NOT NULL,
+    kategori  TEXT NOT NULL CHECK (kategori IN ('kopi','non-kopi','makanan')),
+    suhu      TEXT NOT NULL CHECK (suhu IN ('panas','dingin')),
+    harga     INTEGER NOT NULL CHECK (harga >= 0),
+    emoji     TEXT NOT NULL DEFAULT '',
+    deskripsi TEXT NOT NULL DEFAULT '',
+    cocok     TEXT NOT NULL DEFAULT '[]',   -- JSON: urutan kondisi cuaca yang cocok
+    populer   INTEGER NOT NULL DEFAULT 5 CHECK (populer BETWEEN 1 AND 10),
+    alasan    TEXT NOT NULL DEFAULT '',
+    tersedia  INTEGER NOT NULL DEFAULT 1 CHECK (tersedia IN (0,1))
+  );
 `);
+
+// Isi awal tabel menu dari data dummy, hanya jika masih kosong.
+if (db.prepare("SELECT COUNT(*) AS n FROM menu").get().n === 0) {
+  const dummy = require("./public/menu.js");
+  const ins = db.prepare(
+    `INSERT INTO menu (nama, kategori, suhu, harga, emoji, deskripsi, cocok, populer, alasan)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`
+  );
+  db.exec("BEGIN");
+  for (const m of dummy) {
+    ins.run(m.nama, m.kategori, m.suhu, m.harga, m.emoji, m.deskripsi, JSON.stringify(m.cocok), m.populer, m.alasan);
+  }
+  db.exec("COMMIT");
+}
 
 // Format: scrypt$<salt hex>$<hash hex>
 function hashPassword(password) {

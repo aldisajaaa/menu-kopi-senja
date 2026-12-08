@@ -1,6 +1,6 @@
 (function () {
   const { KONDISI, kodeKeKondisi, rekomendasi } = window.Rekomendasi;
-  const MENU = window.MENU;
+  let MENU = window.MENU || []; // cadangan bila API tidak tersedia
 
   const LABEL = {
     cerah: { ikon: "☀️", teks: "Cerah" },
@@ -40,8 +40,10 @@
     }
   }
 
+  let suhuTerakhir = null;
   function pilih(kondisi, suhuC, catatan) {
     kondisiAktif = kondisi;
+    suhuTerakhir = suhuC;
     renderChips();
     const suhuTeks = typeof suhuC === "number" ? ` · ${Math.round(suhuC)}°C` : "";
     $("status").textContent = `${LABEL[kondisi].ikon} ${LABEL[kondisi].teks}${suhuTeks}. ${catatan || ""}`.trim();
@@ -50,6 +52,7 @@
 
   function tampilkanRekomendasi(kondisi, suhuC) {
     const hasil = rekomendasi(MENU, kondisi, suhuC);
+    if (hasil.length === 0) { $("rekomendasi").hidden = true; return; }
     $("rekomendasi").hidden = false;
     $("ringkasan").textContent = `Cuaca ${LABEL[kondisi].teks.toLowerCase()}${
       typeof suhuC === "number" ? ` dengan suhu sekitar ${Math.round(suhuC)}°C` : ""
@@ -117,6 +120,7 @@
   function renderMenu() {
     const ul = $("daftar-menu");
     ul.replaceChildren();
+    if (MENU.length === 0) { ul.append(el("li", { class: "baris" }, "Belum ada menu yang tersedia.")); return; }
     for (const m of MENU.filter((x) => filter === "semua" || x.kategori === filter)) {
       ul.append(el("li", { class: "baris" },
         el("span", { class: "emoji-kecil", "aria-hidden": "true" }, m.emoji),
@@ -130,7 +134,22 @@
   }
 
   $("btn-deteksi").addEventListener("click", deteksi);
+  async function muatMenu() {
+    try {
+      const res = await fetch("/api/menu", { credentials: "same-origin" });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      const data = await res.json();
+      if (!Array.isArray(data.menu)) throw new Error("format");
+      MENU = data.menu;
+    } catch {
+      // Dibuka tanpa server (file statis): pakai data dummy dari menu.js.
+    }
+    renderMenu();
+    if (kondisiAktif) tampilkanRekomendasi(kondisiAktif, suhuTerakhir);
+  }
+
   renderChips();
   renderFilter();
   renderMenu();
+  muatMenu();
 })();

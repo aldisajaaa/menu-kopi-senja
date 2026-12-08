@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kelola Menu — Kedai Kopi Senja</title>
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="akun" aria-label="Akun">
+    <a class="chip" href="index.html">← Lihat menu</a>
+    <span id="akun-info" class="akun-info" role="status" aria-live="polite"></span>
+    <button id="btn-keluar" class="chip" type="button" hidden>Keluar</button>
+  </nav>
+
+  <main class="admin">
+    <h1 class="admin-judul">Kelola menu</h1>
+
+    <section id="area-login" class="panel" hidden>
+      <h2>Masuk untuk mengelola menu</h2>
+      <form id="form-login" class="form-kolom">
+        <label>Username
+          <input id="in-username" type="text" autocomplete="username" maxlength="64" required>
+        </label>
+        <label>Password
+          <input id="in-password" type="password" autocomplete="current-password" maxlength="256" required>
+        </label>
+        <p id="login-error" class="login-error" role="alert"></p>
+        <button type="submit" class="btn-utama">Masuk</button>
+      </form>
+    </section>
+
+    <section id="area-admin" hidden>
+      <div class="admin-bar">
+        <button id="btn-tambah" class="btn-utama" type="button">+ Tambah menu</button>
+        <p id="pesan" class="status" role="status" aria-live="polite"></p>
+      </div>
+      <div class="panel tabel-wrap">
+        <table class="tabel">
+          <thead>
+            <tr><th>Menu</th><th>Kategori</th><th>Harga</th><th>Tersedia</th><th><span class="sr-only">Aksi</span></th></tr>
+          </thead>
+          <tbody id="isi-tabel"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="dlg-menu" aria-labelledby="judul-form">
+    <form id="form-menu" class="form-kolom">
+      <h2 id="judul-form">Tambah menu</h2>
+      <label>Nama <input id="f-nama" maxlength="80" required></label>
+      <div class="baris-2">
+        <label>Kategori
+          <select id="f-kategori">
+            <option value="kopi">Kopi</option>
+            <option value="non-kopi">Non-kopi</option>
+            <option value="makanan">Makanan</option>
+          </select>
+        </label>
+        <label>Disajikan
+          <select id="f-suhu">
+            <option value="panas">Panas</option>
+            <option value="dingin">Dingin</option>
+          </select>
+        </label>
+      </div>
+      <div class="baris-2">
+        <label>Harga (Rp) <input id="f-harga" type="number" min="0" max="10000000" step="500" required></label>
+        <label>Emoji <input id="f-emoji" maxlength="16"></label>
+      </div>
+      <label>Deskripsi <textarea id="f-deskripsi" maxlength="200" rows="2"></textarea></label>
+      <fieldset>
+        <legend>Cocok untuk cuaca (minimal satu)</legend>
+        <div id="f-cocok" class="chips"></div>
+      </fieldset>
+      <label>Alasan rekomendasi <input id="f-alasan" maxlength="160" placeholder="mis. Hangat dan pekat, pas saat hujan"></label>
+      <label>Popularitas (1–10) <input id="f-populer" type="number" min="1" max="10" value="5"></label>
+      <label class="cek"><input id="f-tersedia" type="checkbox" checked> Tersedia (tampil di menu publik)</label>
+      <p id="form-error" class="login-error" role="alert"></p>
+      <div class="dlg-aksi">
+        <button type="button" id="btn-batal-menu" class="chip">Batal</button>
+        <button type="submit" id="btn-simpan" class="btn-utama">Simpan</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="admin.js"></script>
+</body>
+</html>

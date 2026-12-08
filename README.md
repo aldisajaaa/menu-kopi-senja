@@ -3,7 +3,9 @@
 Aplikasi web untuk menampilkan menu kedai dan **3 rekomendasi menu berdasarkan cuaca**,
 dengan **login** yang terhubung ke database SQLite. Tanpa dependensi npm.
 
-> Data menu, nama, deskripsi, dan harga di `public/menu.js` adalah **dummy**.
+> Data menu, nama, deskripsi, dan harga adalah **dummy**. Saat database pertama kali dibuat,
+> tabel `menu` diisi otomatis dari `public/menu.js`; setelah itu menu dikelola lewat halaman admin
+> dan `menu.js` hanya berfungsi sebagai data awal serta cadangan jika halaman dibuka tanpa server.
 
 ## Kebutuhan
 
@@ -24,11 +26,24 @@ masih berstatus eksperimental — itu sebabnya skrip memakai `--no-warnings`).
    npm start
    ```
 
-3. Buka `http://localhost:3000`, klik **Masuk**.
+3. Buka `http://localhost:3000`, klik **Masuk**, lalu **Kelola menu** (atau buka `/admin.html`).
 
 Database dibuat otomatis di `data/kopisenja.db` (sudah di-`.gitignore`). Lokasi dan port
 bisa diubah lewat env `DB_PATH` dan `PORT`. Menjalankan `npm run seed` lagi untuk username
 yang sama akan mengganti passwordnya dan mencabut sesi lamanya.
+
+## Mengelola menu (admin)
+
+Setelah login, halaman `/admin.html` memungkinkan:
+
+- **Tambah / ubah** menu (nama, kategori, panas/dingin, harga, emoji, deskripsi, cuaca yang cocok,
+  alasan rekomendasi, popularitas 1–10).
+- **Sembunyikan / tampilkan** menu lewat kotak centang "Tersedia" (mis. saat stok habis).
+  Menu yang disembunyikan tidak tampil di daftar publik dan tidak ikut direkomendasikan.
+- **Hapus** menu secara permanen (ada konfirmasi).
+
+Semua input divalidasi di server (kategori, harga bilangan bulat, kondisi cuaca yang dikenal, dll.).
+Semua user yang login saat ini punya hak admin yang sama; belum ada peran terpisah.
 
 ## Login & keamanan
 
@@ -49,6 +64,11 @@ yang sama akan mengganti passwordnya dan mencabut sesi lamanya.
 | GET | `/api/me` | User yang sedang login (atau `null`) |
 | POST | `/api/login` | Body JSON `{username, password}` |
 | POST | `/api/logout` | Akhiri sesi |
+| GET | `/api/menu` | Daftar menu yang tersedia (publik) |
+| GET | `/api/admin/menu` | Semua menu termasuk yang disembunyikan (wajib login) |
+| POST | `/api/admin/menu` | Tambah menu (wajib login, body JSON) |
+| PUT | `/api/admin/menu/:id` | Ubah menu; boleh parsial, mis. `{"tersedia": false}` (wajib login) |
+| DELETE | `/api/admin/menu/:id` | Hapus menu (wajib login) |
 
 ## Cara kerja rekomendasi
 
@@ -65,9 +85,9 @@ yang sama akan mengganti passwordnya dan mencabut sesi lamanya.
 | Path | Fungsi |
 |------|--------|
 | `server.js` | Server HTTP: file statis + API login |
-| `db.js` | Koneksi SQLite, skema, hash password |
+| `db.js` | Koneksi SQLite, skema (users, sessions, menu), pengisian awal menu, hash password |
 | `scripts/seed-user.js` | Membuat/memperbarui user |
-| `public/` | Frontend: `index.html`, `style.css`, `app.js`, `auth.js`, `menu.js`, `recommend.js` |
+| `public/` | Frontend: `index.html`, `style.css`, `app.js`, `auth.js`, `admin.html`, `admin.js`, `menu.js`, `recommend.js` |
 
 ## Status
 

@@ -85,3 +85,29 @@ dialog input { background: var(--bg); color: var(--teks); border: 1px solid var(
 dialog input:focus-visible { outline: 3px solid var(--aksen); outline-offset: 1px; }
 .login-error { color: #ff9b85; min-height: 1.4em; margin: 0 0 .5rem; font-size: .9rem; }
 .dlg-aksi { display: flex; justify-content: flex-end; gap: .6rem; }
+
+/* Admin */
+a.chip { text-decoration: none; display: inline-block; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.admin { max-width: 960px; margin: 0 auto; padding: 1.25rem 1rem 3rem; display: grid; gap: 1rem; }
+.admin-judul { margin: .5rem 0 0; font-size: 1.8rem; }
+.admin-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+.admin-bar .status { margin: 0; }
+.form-kolom { display: grid; gap: .8rem; }
+.form-kolom label { display: grid; gap: .3rem; font-size: .95rem; margin: 0; }
+.baris-2 { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
+dialog select, dialog textarea, .form-kolom input, .form-kolom select, .form-kolom textarea {
+  background: var(--bg); color: var(--teks); border: 1px solid var(--garis); border-radius: 10px; padding: .6rem .7rem; font: inherit;
+}
+#dlg-menu { width: min(94vw, 520px); max-height: 92vh; overflow: auto; }
+fieldset { border: 1px solid var(--garis); border-radius: 10px; padding: .6rem .8rem; margin: 0; }
+legend { padding: 0 .4rem; font-size: .9rem; }
+label.cek { display: flex; align-items: center; gap: .5rem; cursor: pointer; }
+.chip.cek input { margin-right: .35rem; }
+.tabel-wrap { padding: .5rem; overflow-x: auto; }
+.tabel { width: 100%; border-collapse: collapse; font-size: .95rem; }
+.tabel th, .tabel td { text-align: left; padding: .6rem .5rem; border-top: 1px solid var(--garis); vertical-align: middle; }
+.tabel thead th { border-top: 0; color: var(--redup); font-weight: 600; }
+.tabel tr.nonaktif td:not(.aksi) { opacity: .5; }
+.tabel .aksi { display: flex; gap: .4rem; white-space: nowrap; }
+.chip.bahaya { border-color: #8a3a2c; color: #ff9b85; }

@@ -6,6 +6,7 @@
     $("akun-info").textContent = user ? `Masuk sebagai ${user.username}` : "";
     $("btn-masuk").hidden = !!user;
     $("btn-keluar").hidden = !user;
+    $("link-admin").hidden = !user;
   }
 
   async function panggil(path, opsi) {
