@@ -74,3 +74,14 @@ footer p { margin: .2rem 0; }
 footer a { color: var(--aksen); }
 
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* Akun / login */
+.akun { display: flex; justify-content: flex-end; align-items: center; gap: .6rem; padding: .6rem 1rem; background: #3b1f2b; }
+.akun-info { color: var(--redup); font-size: .9rem; }
+dialog { background: var(--panel); color: var(--teks); border: 1px solid var(--garis); border-radius: var(--radius); padding: 1.25rem; width: min(92vw, 360px); }
+dialog::backdrop { background: rgba(0, 0, 0, .65); }
+dialog label { display: grid; gap: .3rem; margin-bottom: .8rem; font-size: .95rem; }
+dialog input { background: var(--bg); color: var(--teks); border: 1px solid var(--garis); border-radius: 10px; padding: .6rem .7rem; font-size: 1rem; }
+dialog input:focus-visible { outline: 3px solid var(--aksen); outline-offset: 1px; }
+.login-error { color: #ff9b85; min-height: 1.4em; margin: 0 0 .5rem; font-size: .9rem; }
+.dlg-aksi { display: flex; justify-content: flex-end; gap: .6rem; }

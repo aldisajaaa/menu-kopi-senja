@@ -8,6 +8,29 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <nav class="akun" aria-label="Akun">
+    <span id="akun-info" class="akun-info" role="status" aria-live="polite"></span>
+    <button id="btn-masuk" class="chip" type="button" hidden>Masuk</button>
+    <button id="btn-keluar" class="chip" type="button" hidden>Keluar</button>
+  </nav>
+
+  <dialog id="dlg-login" aria-labelledby="judul-login">
+    <form id="form-login" method="dialog" autocomplete="on">
+      <h2 id="judul-login">Masuk</h2>
+      <label>Username
+        <input id="in-username" name="username" type="text" autocomplete="username" maxlength="64" required>
+      </label>
+      <label>Password
+        <input id="in-password" name="password" type="password" autocomplete="current-password" maxlength="256" required>
+      </label>
+      <p id="login-error" class="login-error" role="alert"></p>
+      <div class="dlg-aksi">
+        <button type="button" id="btn-batal" class="chip">Batal</button>
+        <button type="submit" id="btn-kirim" class="btn-utama">Masuk</button>
+      </div>
+    </form>
+  </dialog>
+
   <header class="hero">
     <p class="eyebrow">Kedai Kopi</p>
     <h1>Senja</h1>
@@ -48,5 +71,6 @@
   <script src="menu.js"></script>
   <script src="recommend.js"></script>
   <script src="app.js"></script>
+  <script src="auth.js"></script>
 </body>
 </html>
