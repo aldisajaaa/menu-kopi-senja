@@ -1,0 +1,76 @@
+:root {
+  --bg: #1f1411;
+  --panel: #2b1d18;
+  --panel-2: #36251e;
+  --teks: #f6e9dc;
+  --redup: #c9b3a0;
+  --aksen: #f2a65a;
+  --aksen-2: #e4572e;
+  --garis: #4a352b;
+  --radius: 16px;
+}
+* { box-sizing: border-box; }
+html { color-scheme: dark; }
+body {
+  margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg); color: var(--teks); line-height: 1.5;
+}
+.hero {
+  text-align: center; padding: 3rem 1rem 2.5rem;
+  background: linear-gradient(180deg, #3b1f2b 0%, #7a3b2e 45%, #e4572e 85%, #f2a65a 100%);
+}
+.eyebrow { margin: 0; letter-spacing: .3em; text-transform: uppercase; font-size: .85rem; opacity: .9; }
+.hero h1 { margin: .1em 0; font-size: clamp(3rem, 12vw, 5.5rem); font-weight: 800; letter-spacing: .04em; }
+.tagline { margin: 0; font-size: 1.1rem; opacity: .95; }
+
+main { max-width: 960px; margin: 0 auto; padding: 1.25rem 1rem 3rem; display: grid; gap: 1.25rem; }
+.panel { background: var(--panel); border: 1px solid var(--garis); border-radius: var(--radius); padding: 1.25rem; }
+h2 { margin: 0 0 .75rem; font-size: 1.25rem; }
+[hidden] { display: none !important; }
+
+.cuaca-aksi { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; margin-bottom: .75rem; }
+.atau { color: var(--redup); font-size: .95rem; }
+.btn-utama {
+  background: var(--aksen); color: #2a140c; border: 0; border-radius: 999px;
+  padding: .7rem 1.2rem; font-weight: 700; font-size: 1rem; cursor: pointer;
+}
+.btn-utama:disabled { opacity: .6; cursor: progress; }
+.chips { display: flex; flex-wrap: wrap; gap: .5rem; }
+.chip {
+  background: var(--panel-2); color: var(--teks); border: 1px solid var(--garis);
+  border-radius: 999px; padding: .5rem .9rem; font-size: .95rem; cursor: pointer;
+}
+.chip.kecil, .kecil .chip { padding: .35rem .75rem; font-size: .85rem; }
+.chip[aria-checked="true"], .chip[aria-pressed="true"] {
+  background: var(--aksen-2); border-color: var(--aksen-2); color: #fff; font-weight: 600;
+}
+button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.status { margin: .9rem 0 0; color: var(--redup); min-height: 1.5em; }
+
+.ringkasan { margin: 0 0 1rem; color: var(--redup); }
+.kartu-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.kartu { position: relative; background: var(--panel-2); border: 1px solid var(--garis); border-radius: var(--radius); padding: 1.1rem; }
+.kartu .nomor {
+  position: absolute; top: .8rem; right: .8rem; width: 1.8rem; height: 1.8rem; border-radius: 50%;
+  display: grid; place-items: center; background: var(--aksen); color: #2a140c; font-weight: 800;
+}
+.kartu .emoji { font-size: 2.4rem; }
+.kartu h3 { margin: .3rem 0 .4rem; font-size: 1.15rem; }
+.kartu .alasan { margin: 0 0 .5rem; color: var(--aksen); font-weight: 600; }
+.kartu .desk { margin: 0 0 .6rem; color: var(--redup); font-size: .95rem; }
+.harga { margin: 0; font-weight: 700; white-space: nowrap; }
+
+.menu-kepala { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; margin-bottom: .5rem; }
+.menu-kepala h2 { margin: 0; }
+.menu-list { list-style: none; margin: 0; padding: 0; }
+.baris { display: flex; gap: .8rem; align-items: center; padding: .75rem 0; border-top: 1px solid var(--garis); }
+.baris:first-child { border-top: 0; }
+.emoji-kecil { font-size: 1.6rem; width: 2rem; text-align: center; }
+.info { flex: 1; display: grid; }
+.info .desk { color: var(--redup); font-size: .9rem; }
+
+footer { text-align: center; color: var(--redup); font-size: .85rem; padding: 0 1rem 2.5rem; }
+footer p { margin: .2rem 0; }
+footer a { color: var(--aksen); }
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

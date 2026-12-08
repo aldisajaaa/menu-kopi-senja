@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kedai Kopi Senja — Menu & Rekomendasi Cuaca</title>
+  <meta name="description" content="Menu Kedai Kopi Senja dengan 3 rekomendasi sesuai cuaca hari ini.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <p class="eyebrow">Kedai Kopi</p>
+    <h1>Senja</h1>
+    <p class="tagline">Apa yang cocok kamu minum saat cuaca begini?</p>
+  </header>
+
+  <main>
+    <section class="panel" aria-labelledby="judul-cuaca">
+      <h2 id="judul-cuaca">Cuaca kamu sekarang</h2>
+      <div class="cuaca-aksi">
+        <button id="btn-deteksi" class="btn-utama" type="button">📍 Deteksi cuaca otomatis</button>
+        <span class="atau">atau pilih sendiri:</span>
+      </div>
+      <div id="chips" class="chips" role="radiogroup" aria-label="Pilih kondisi cuaca"></div>
+      <p id="status" class="status" role="status" aria-live="polite">Belum ada cuaca dipilih.</p>
+    </section>
+
+    <section id="rekomendasi" class="panel" aria-labelledby="judul-rek" hidden>
+      <h2 id="judul-rek">3 rekomendasi untukmu</h2>
+      <p id="ringkasan" class="ringkasan"></p>
+      <ol id="daftar-rek" class="kartu-grid"></ol>
+    </section>
+
+    <section class="panel" aria-labelledby="judul-menu">
+      <div class="menu-kepala">
+        <h2 id="judul-menu">Semua menu</h2>
+        <div id="filter" class="chips kecil" role="group" aria-label="Filter kategori"></div>
+      </div>
+      <ul id="daftar-menu" class="menu-list"></ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>Data menu dan harga hanyalah contoh (dummy).</p>
+    <p>Data cuaca otomatis dari <a href="https://open-meteo.com/" rel="noopener">Open-Meteo</a>; lokasi hanya dikirim saat kamu menekan tombol deteksi.</p>
+  </footer>
+
+  <script src="menu.js"></script>
+  <script src="recommend.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
